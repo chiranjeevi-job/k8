@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gappbackend
+  labels:
+    app: gappbackend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gappbackend
+  template:
+    metadata:
+      labels:
+        app: gappbackend
+    spec:
+      containers:
+        - name: gappbackend
+          image: chiranjeevimakam/{{ .Values.image.repository }}:{{ .Values.image.tag }}
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "gappbackend.fullname" . }}-secret
+                  key: mongoUri

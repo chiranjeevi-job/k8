@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gappfrontend
+  labels:
+    app: gappfrontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gappfrontend
+  template:
+    metadata:
+      labels:
+        app: gappfrontend
+    spec:
+      containers:
+        - name: gappfrontend
+          image: chiranjeevimakam/{{ .Values.image.repository }}:{{ .Values.image.tag }}
+          ports:
+            - containerPort: 80
